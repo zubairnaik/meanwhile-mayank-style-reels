@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Measure every title line in Anton and say what size fits (SKILL.md "Titles").
+"""Measure notebook-page title lines in Anton and say what size fits.
 
-Line 1 = 92 px, letter-spacing 0.015em.  Line 2 = 140 px, letter-spacing 0.03em.
-Both start at x = 97 px; a line may be at most 862 px wide (about 80% of the 1080 frame;
-calibrated on the approved V4 titles: 'PAKAD LETA HAI' 860 px kept at 140, '1 GHANTE KA GAP' set to 130 = 862 px).
-Only Line 2 is shrunk (never below 110 px); a Line 1 that is too long must be reworded.
+Default notebook page: charcoal setup line = 78 px; orange emphasis line = 96 px.
+Title starts around x = 88 px and uses a 900 px text box. Only the orange emphasis
+line is shrunk (never below 78 px); if the first line is too long, reword it.
 
 Usage:
   python3 fit_titles.py "KHANE KE BAAD|GARAM CHAI?" "AAPKE PET MEIN|ROZ KYA KARTI?"
@@ -15,10 +14,10 @@ import os, sys
 from PIL import ImageFont
 
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts", "Anton-Regular.ttf")
-MAX_W = 862                  # text width allowed (V4-calibrated)
-L1 = (92, 0.015)
-L2 = (140, 0.03)
-L2_MIN = 110
+MAX_W = 900                  # title box width in the notebook-page starter
+L1 = (78, 0.012)
+L2 = (96, 0.012)
+L2_MIN = 78
 
 
 def width(text, size, ls):

@@ -1,6 +1,12 @@
 # Layout rules and mistakes already made once
 
-Read this before building and again before showing the video. Every line happened in the V4 chai build or its VideoHub review and is fixed in `examples/chai_v4/`.
+**Notebook-page default override:** Follow `references/notebook_reference_style.md`. The page is warm off-white with
+many small left holes, a subtle centre fold and a bright title zone. The old V4-specific dark top vignette, seven-hole
+overlay, neon title glow, mustard / walnut worlds and table-rest boxes are legacy-only; do not apply them to the
+notebook-page default. Preserve the universal rules below (no accidental overlap, hidden-before-start elements,
+causal direction and continuity), adapting the title-safe zone to the upper 20–25%.
+
+Read the applicable rules before building and again before showing the video. Some historical V4 examples below describe legacy tabletop mode; universal timing, continuity and no-overlap rules still apply.
 
 **The user's 5 review notes on V4 (his words, all fixed):**
 1. "instead of this color drop and line use food image and chai image drop from top to stomach": show the real cut-outs moving, not abstract dots and lines.
@@ -17,8 +23,7 @@ Read this before building and again before showing the video. Every line happene
   few frames, but where it comes to rest must be clear.
 - **Side-by-side comparisons** (food | gap | chai): left item, divider + pill in the gap, right item, and the
   pill must fit inside the gap. Ticks, crosses and labels go **below** the thing they mark, never across it.
-- **Titles own the top 30%.** Time a title's Line 2 so it appears after a prop has passed through that zone,
-  not while the prop is crossing it.
+- **Notebook-page titles own the upper 25%.** Keep images and diagrams below the title unless a deliberate crop / transition carries through. Time text and props so they do not collide.
 - **Hide what hasn't started yet.** A draw-on stroke with round caps shows a dot before it draws: keep it at
   `opacity: 0` until its draw starts. A hidden Line 2 inside its mask can peek out as a thin coloured line:
   hide it with `opacity: 0` as well as `yPercent: 140`.
@@ -68,10 +73,12 @@ check each item again before showing the video.
   for 2 s and the motion gate failed. Put the next beat (a punch-in on the key word, a pulse on the items
   that matter) within 2 s.
 
-### Titles and text
-- **Don't put pink, gold or lime titles on mustard without help.** They were unreadable. Keep the strong top
-  vignette (`rgba(20,10,0,.78)` → `.55` at 18% → 0 at 34%) and a dark under-shadow on every Line 2
-  (`drop-shadow(0 3px 5px rgba(0,0,0,.55))` before the coloured glow).
+### Titles and text — legacy V4 tabletop notes only
+The following note documents the old mustard-tabletop build. It does **not** apply to notebook-page mode. For new
+reels, use flat charcoal type with one warm-orange emphasis word, no glow and no heavy top vignette.
+- **Legacy-only:** pink, gold or lime titles on mustard were unreadable. The old tabletop preset used a strong top
+  vignette (`rgba(20,10,0,.78)` → `.55` at 18% → 0 at 34%) and a dark under-shadow on Line 2. Do not carry those
+  settings into notebook mode.
 - **Don't guess title widths.** Measure each line in Anton with `scripts/fit_titles.py` and shrink only
   Line 2 so it stays within 80% of the width (V4: `ROZ KYA KARTI?` at 128 px, `1 GHANTE KA GAP` at 130 px).
 - **Don't show a Line 2 while a prop is falling through the title zone.** Time it for after the prop has

@@ -1,62 +1,39 @@
-# Titles, notebook overlay and worlds
+# Titles and notebook-page world (default)
 
-## Titles
+Read `references/notebook_reference_style.md` before every new build. The notebook page is the permanent set; older tabletop worlds are optional legacy styling only.
 
-- **Font:** Anton (bundled: `assets/fonts/Anton-Regular.ttf`, SIL Open Font License; copy it into the
-  composition's `assets/fonts` and load it with `@font-face`). Not Oswald: thinner and smaller at the same size.
-- **Position *(m)*:** left edge at **x = 9% (97 px)**. Line 1 cap top at **y ≈ 14.6% (280 px)**; Line 2 right
-  under it (`line-height: 0.95`). Left-aligned, never centred, never at the bottom.
-- **Size *(m)*:** Line 1 **92 px, letter-spacing 0.015em** (cap height ≈ 4.1% of the frame). Line 2 **140 px,
-  letter-spacing 0.03em** (1.5× Line 1). Checked by overlaying these sizes on a reference frame: cap heights
-  match. A long Line 1 may reach **80% of the width**; shrink only if it would go past that.
-  (The chai demo used Oswald 56 / 90 px, about half the area.)
-- **Line 1 colour *(m)*:** warm cream, top `#FCF1DD` → bottom `#FCE7C8`, warm glow
-  `text-shadow: 0 0 18px rgba(255,214,160,.55), 0 2px 6px rgba(0,0,0,.45)`.
-- **Line 2 colour:** a **vertical gradient**, light top → saturated bottom, plus a glow of the same hue:
-  - danger / big number *(m)*: `#FE949F → #FD6272` (coral pink)
-  - story / time / place *(m)*: `#FEAC70 → #FD7B2F` (peach-orange)
-  - question / fact *(m)*: `#FDDE99 → #FCBE51` (gold)
-  - science / mechanism *(m)*: `#D4F9F9 → #71FAFD` (cyan)
-  - brain / calm (starting value): `#D9C8FF → #8E6BFF` (violet)
-- **Line 2 structure (so the glow survives the entrance):**
-  ```html
-  <div class="l2-glow">            <!-- filter: drop-shadow(0 0 16px <glow>)  — never tweened -->
-    <div class="l2-mask">          <!-- overflow: hidden; padding: 20px 30px 10px 0 (room for the glow) -->
-      <div class="l2">500 OILS</div> <!-- gradient text; entrance tweens y and filter:blur here only -->
-    </div>
-  </div>
-  ```
-  Entrance on the stressed word, 0.12–0.18 s: `.l2` from `y: 110%` and `filter: blur(8px)` to `y: 0`,
-  `filter: blur(0px)`, then `clearProps: "filter"`. The mask is the wrapper's `overflow: hidden`, so no
-  `clip-path` sits on the glowing element.
-- **Line 1 entrance:** fade in with a 6 px rise, 0.2 s.
-- **Words:** 2–4 words per line, story words, not subtitles. Numbering for lists: `1. SOUR` / `+ SALT`,
-  `2. THE BIGGER ONE` / `LEAD`. Hinglish is fine (`FESTIVAL HO YA` / `CELEBRATION`).
+## Page compositor — always on
+- Base: warm off-white / aged-ivory paper, not pure white and not yellow mustard.
+- Add subtle paper grain using the already bundled `assets/img/grain.png` (about 3–6% opacity).
+- Add low-opacity blue-grey watercolor wash in one or two broad areas and a warm beige wash near an edge. Use CSS gradients or an existing local plate; do not generate a separate notebook background for each scene.
+- Add a soft vertical centre fold around x = 50% (about 540 px at 1080 width), with a narrow shadow band and a wider light band. It must not look like a hard divider.
+- Add 16–19 small punched holes along the left edge, x ≈ 34 px, spaced down the page. Keep them subtle but visible.
+- Add soft edge falloff, not a dark vignette. Keep the top-left title area bright.
+- Page texture, holes and fold live outside scene / camera wrappers so they stay fixed while content moves beneath them.
 
----
+## Title system
+- Font: bundled Anton. Uppercase, compact, heavy, high contrast.
+- Anchor: x = 86–96 px, y = 220–270 px. Keep the title in the top 20–25%.
+- Main ink: charcoal `#252321`; emphasis: warm orange `#E46A32`.
+- Use one or two lines. Highlight one key word / phrase in orange, inline when possible. No neon glow, gradient or large shadow.
+- Use short anchors rather than subtitle sentences. The spoken voice carries the full explanation.
+- Line entrance: small vertical rise / opacity reveal in 0.16–0.24 s. The orange word may arrive 0.15–0.35 s later on the stressed word.
+- Clear or replace the title cleanly at the next phrase. Measure each line with `scripts/fit_titles.py`.
 
-## Notebook overlay (always on top) *(m, 4 reels)*
+## Image composition
+- Photos, 3D objects and cut-out props sit on the paper page with a natural soft shadow. No thick white sticker border.
+- Use thin charcoal outlines for simple diagrams, callouts and image windows.
+- Doodles: pencil / fine-marker grey-blue (`#71818A`, low opacity), with smooth imperfect curves. Orange is reserved for a key route, focus ring or important answer.
+- Keep title, image and diagram on separate layers so they animate independently.
+- For real mechanisms, preserve part separation, continuity IDs, pivots and matched states. The page style changes the art direction, not causal checks.
 
-- **Fold crease at x = 62.5%, not 52%.** A dark band at 61.5–62.1% (664–671 px, black 16% multiply) and a
-  light band right after it at 62.9–63.5% (679–686 px, white 14% screen). Soft-edged, not a hard 2 px line.
-  (Chai demo: hard line at 52%.)
-- **7 punched holes**, x = 4.0% (43 px), y = 15.6%, 27.1%, 38.6%, 50.0%, 61.5%, 72.9%, 84.4%
-  (300, 520, 740, 960, 1180, 1400, 1620 px), diameter ≈ 24 px, colour `rgba(20,12,6,.75)` with a 1 px light
-  rim at the bottom. Visible on every background. (Chai demo: 11 dots, practically invisible.)
-- **Top vignette** `linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 30%)` and a soft corner falloff.
-- **Paper texture** over everything at 6–10%: fine grain; on the mustard studio also faint horizontal ruled
-  lines (every ~41 px, 3–4% dark; measured period 27.5 px on the 720-wide reels), so the yellow reads as a
-  notebook page, not a flat colour.
+## Motion and transitions
+- Visible content change every 1.0–1.8 s; hard maximum 2.0 s.
+- Animate doodles with SVG `stroke-dasharray` / `stroke-dashoffset`; hide paths until their reveal starts.
+- Reveal arrows from source toward result. Pop the arrowhead only after the shaft reaches the target.
+- Use crop-pan / masked image reveal / object entry / hand-drawn underline / circle / before-after state changes / restrained camera push.
+- Use paper-edge wipes, line-led transitions or page-content slides between ideas. Avoid routine crossfades.
+- The page remains steady as the identity; content and camera can move.
 
----
-
-## Worlds and backgrounds
-
-Keep the Antigravity skill's worlds (mustard studio `#E4BE42→#5C410C`, walnut desk, jewel-tone biology,
-cinematic real-world) and add what the reference uses that the chai demo never did:
-- **Story sets** (room at night, bed seen from above, door, window, street at dawn) built from layers so the
-  light can change (night → morning) and the camera can travel across them.
-- **Real people shown from above, from behind, or hands only**, plus calm portraits for "you" moments
-  (mirror / phone frame). No smiling stock faces.
-- **Full-bleed macro worlds** to fly into: liquid with bubbles, skin cross-section, metal surface.
-- Plates have **no text and nothing in the top 30%**, so titles stay clean.
+## Optional legacy mode: MM tabletop / studio
+Use only when the user explicitly asks for the older Meanwhile Mayank tabletop look. That mode may use mustard paper, walnut desk, jewel-tone medical worlds, dark top vignette, seven holes, fold at x = 62.5%, cream-and-neon Anton titles, physical counters and stronger studio shadows. These settings must not leak into default notebook-page mode.

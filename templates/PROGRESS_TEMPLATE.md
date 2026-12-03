@@ -3,6 +3,9 @@
 Claude keeps this file up to date. To pick up later, type: `/meanwhile-mayank-style-reels continue`
 and give this folder.
 
+## Style lock
+- Visual style: notebook-page reference mode (default; change only if user explicitly requests legacy MM tabletop)
+
 ## The answers (from the start questions)
 - Topic:
 - Had at start: topic only / script / voice-over

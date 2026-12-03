@@ -1,14 +1,14 @@
 # How this skill works: step by step
 
 A plain guide to making one reel with this skill: what **you** do, what **Claude** does, and what you get at each
-step. (`SKILL.md` is the same workflow written for Claude.) This upgraded copy keeps the original free/local
-HyperFrames workflow and improves its visual planning, asset continuity, mechanism animation and quality checks.
+step. (`SKILL.md` is the same workflow written for Claude.) This version uses the uploaded notebook-page video as
+the default visual reference while retaining the original local HyperFrames + GSAP + FFmpeg workflow.
 
-**What you get at the end:** a 9:16 reel (1080×1920, 30 fps) where props drop, stack and get locked, the
-camera keeps moving, a big two-line title names each phrase, the notebook crease and holes sit on every frame,
-and the music turns from dark to calm when the fix starts. Mechanism scenes use separate cut-out component
-layers and matched visual states so that the moving part—not just the camera—does the explaining. Everything
-remains free and local on a supported computer; no paid video service or new cloud workflow is required.
+**What you get at the end:** a 9:16 reel (1080×1920, 30 fps) built on one warm off-white notebook page with left
+binding holes, a subtle centre fold, charcoal condensed titles and orange keyword emphasis. Photos, realistic 3D
+visuals, cut-out props and hand-drawn diagrams enter and evolve on the page. Something meaningful changes every
+1.0–1.8 seconds, so it does not play like a slideshow. Mechanism scenes retain separate parts and matched states.
+The old MM tabletop / studio look remains optional only when explicitly requested.
 
 **Time for a 40 s reel:** about 1–2 hours of Claude's work, plus the time you spend on your voice-over, images
 and review.
@@ -44,7 +44,7 @@ Works on macOS (best tested) and on Linux / Windows via WSL2 Ubuntu. Native Wind
 The same skill also makes longer story reels like the cochlear implant, leg
 shaking and myopia videos: one human, one body mystery, one mechanism chain,
 one real study, and glossy 3D anatomy pictures instead of flat cut-out props.
-Same notebook background and big titles, same free tools.
+The same notebook-page design from the supplied reference: warm paper, left binding holes, centre fold, charcoal titles with orange emphasis, and the same local tools.
 
 **How it starts:** right after installing the skill, Claude shows you 10
 topics — pick one by number:
@@ -65,9 +65,8 @@ timing rule it proves, and the human coming back for the ending. Every number
 comes from a real source, and the study itself appears on screen.
 
 **One honest limit:** the glossy 3D anatomy in those videos needs a render
-farm or a paid tool to move. The free version builds it from still pictures
-plus camera moves and glowing overlays — the same trick as a Ken Burns
-documentary. It looks close, and it costs nothing.
+farm or a paid tool to move. The existing local version builds motion from still images, separated component layers, matched states, SVG drawing,
+parallax and camera moves. It is layered 2.5D, not a full physics simulation; the skill must describe that honestly.
 
 ---
 
@@ -144,12 +143,11 @@ stumble, just say the line again. Any file type works. Put the file on this comp
 ## Step 1: The reel folder
 
 **You:** nothing new. This happens right after the start questions (or say it directly, e.g.
-"MM style reel on *Doodh ke saath namak*, voice-over `/Users/you/Desktop/vo.m4a`").
+"Notebook-page reel on *Doodh ke saath namak*, voice-over `/Users/you/Desktop/vo.m4a`").
 
 **Claude:** runs `scripts/new_reel.sh <folder>/<topic>_v1 <seconds>` (default folder `mm_reels/` where you're
 working; in the AST_BTS project, the video's `06_Edit/`). That copies in the starter
-reel (camera, titles, counters, overlay already set up), the Anton font, grain, the 4 world backgrounds and the
-sound effects. Your voice-over goes in as `assets/audio/voiceover.mp3`.
+reel (notebook page, titles, camera helpers, object / sketch animation helpers and audio layout already set up), the Anton font, grain and the sound effects. The old world backgrounds remain available only for legacy mode. Your voice-over goes in as `assets/audio/voiceover.mp3`.
 
 Every new try gets a new folder (`_v2`, `_v3`…). Nothing old is ever overwritten.
 
@@ -165,16 +163,16 @@ warns, and Claude re-runs only that part.
 
 **Claude:** writes `BEAT_SHEET.md`, one row per beat:
 
-| Time | Spoken | Title | Set | What moves | Camera | Sound |
+| Time | Spoken | Title | Page composition | What visibly changes | Camera | Sound |
 |---|---|---|---|---|---|---|
-| 0.0–1.3 | "Khane ke turant baad" | KHANE KE BAAD | teal cloth | thali slides in | slow push | whoosh |
-| 1.3–2.4 | "ek garam chai" | **GARAM CHAI?** (gold) | teal cloth | chai glass drops | punch-in | clink |
+| 0.0–1.3 | "Khane ke turant baad" | KHANE KE BAAD | open paper page; main subject enters below title | thali image reveals / slides onto page | small push | paper whoosh |
+| 1.3–2.4 | "ek garam chai" | GARAM CHAI? (orange emphasis) | same page, tighter crop | chai glass drops in; a pencil line starts | follow to glass | soft clink |
 
 It checks the rules before showing you:
-- something meaningful moves at least every 2 seconds; for mechanism scenes, show an independent moving part or state change, not just a camera zoom;
-- a new set or camera angle about every 3 seconds, and every camera move pointing at what the words name;
-- the hook has 3 actions in the first 4 seconds;
-- every title fits on screen (`scripts/fit_titles.py`);
+- something meaningful changes every 1.0–1.8 seconds (hard maximum 2.0); for mechanisms, show an independent moving part or state change, not just a camera zoom;
+- the same notebook page remains visible in every frame; composition / crop changes about every 2.5–4 seconds;
+- the hook has 2–3 visual actions / reveals in the first 4 seconds;
+- titles use charcoal + one orange emphasis and fit on screen (`scripts/fit_titles.py`);
 - nothing will rest on top of anything else;
 - every number on screen has a real source, or gets no source card;
 - the row where the music switches is marked (your first "fix" line);
@@ -186,13 +184,12 @@ Nothing else starts until you say OK.
 
 ## Step 4: Images, *you make only what's missing*
 
-**Claude, library first:** opens `assets/library/` (the previews and `CATALOG.md`) and reuses everything that
-fits: 10 backgrounds (mustard, walnut, teal cloth, emerald tiles, stomach cutaway, chai macro, kitchen, office,
-tapri) and 21 cut-out props (thali, chai glasses, hand with chai, tablets, tray, padlock open/closed, clocks,
-India map plain/red, stomach, molecule, blood cell…).
+**Claude, notebook page first:** the page itself is generated by CSS in the starter, so no new page background is needed.
+It opens `assets/library/` and reuses any subject / prop / medical image that fits the topic. The old mustard, walnut,
+teal and emerald plates are legacy-mode assets, not default scene backgrounds.
 
-Code draws these, so they never need an image: counters, date plates, source cards, arrows, ticks, crosses,
-rings, steam, bubbles, clock hands, titles, the crease and holes.
+Code draws these, so they never need an image: notebook holes and fold, hand-drawn paths, arrows, ticks, crosses,
+rings, labels, source cards, clock hands, underlines, titles and highlights.
 
 **Claude, then:** writes `IMAGES_NEEDED.md` with:
 - a "Reused from the library" list;
@@ -206,14 +203,14 @@ names. Rules the prompts already include:
 - no text in any image;
 - a coherent premium CGI / studio-render finish for science or mechanism assets, with realistic material response and grounded shadows;
 - no accidental redesign between matching states;
-- backgrounds are 9:16 with the top 30% empty;
-- props are one object on flat light grey, whole and not cropped;
+- photo inserts are 9:16 with the top 25% clear for the title;
+- cut-out props are one object on flat light grey, whole and not cropped;
 - two "states" of a thing (open/closed, plain/red) come from the same image, edited.
 
 **Claude:** prepares them:
-- backgrounds resized to 1080×1920 (`scripts/prep_plate.py`);
+- photo inserts resized to 1080×1920 only when the shot needs a full scene (`scripts/prep_plate.py`); the fixed page itself stays in CSS;
 - props cut out locally (`scripts/cutout.py`, with a colour mode for pale things like trays and maps);
-- every cut-out checked on a dark and a yellow background for halos and holes.
+- every cut-out checked on the actual pale notebook page plus a darker diagnostic background for halos and holes.
 
 ## Step 5: Build the reel
 
@@ -222,7 +219,7 @@ names. Rules the prompts already include:
 | Move | What you see |
 |---|---|
 | `drop` | A prop falls from above, squashes a little and settles with a shadow |
-| `roll` | Split-flap counter digits roll and click into place |
+| `roll` | Optional legacy split-flap counter; default notebook reels use a small paper callout for numbers |
 | `draw` | An arrow, ring or tick draws itself |
 | `whipIn` / `whipOut` | Fast sideways swipe with blur to the next shot |
 | `tiltIn` / `tiltOut` | The camera tilts down into the next shot |
@@ -242,8 +239,10 @@ from cause to effect, pull back for "how many", shake on a hit, focus-pull on a 
 the beat sheet's Camera column (`push → tannin (on "tannin")`) using `references/camera_to_explain.md`.
 | `title` | Line 1 fades in, Line 2 rises on the stressed word |
 
-Bigger moves are copied from the chai example: background swaps behind the same hand, red fill spreading on a map,
-zoom into the glass, the padlock snapping shut, tablets raining into the tray, clock hands painting a time wedge.
+Bigger moves may reuse proven ideas from the chai example: a subject entering the page, an orange route drawing across
+a map, zoom into a detail, a padlock snapping shut, tablets landing in a tray, or clock hands painting a time wedge.
+Keep the notebook page fixed behind these actions rather than swapping the entire environment. Use the `roll` helper
+only for a deliberately requested legacy counter; a sourced fact normally appears as a quiet paper callout.
 
 Before building, Claude reads `references/mistakes_and_layout.md` and `references/visual_quality_upgrade.md`,
 which add mechanism continuity, pivot, layering and physical-readability checks without replacing the original
@@ -308,7 +307,7 @@ chai") and press **Send to Claude**.
 |---|---|
 | `/meanwhile-mayank-style-reels start` | Setup check, then the start questions |
 | `/meanwhile-mayank-style-reels continue` | Picks up a reel from its `PROGRESS.md` |
-| "MM style reel on <topic>, voice-over <path>" | Starts from step 1 |
+| "Notebook-page reel on <topic>, voice-over <path>" | Starts from step 1 |
 | "Show me the beat sheet again" / "change beat 5 to …" | Back to step 3 |
 | "Which images do you need?" | The missing list from step 4 |
 | "Use the padlock / map / clock from the library" | Reuses that prop |

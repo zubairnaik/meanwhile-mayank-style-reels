@@ -1,6 +1,6 @@
 #!/bin/zsh
-# Start a new reel from the starter template (camera rig, title helper, drop & settle, split-flap counter,
-# evidence card, draw-on strokes, spotlight, notebook overlay, Anton, grain, 4 world plates, SFX kit).
+# Start a new reel from the notebook-page starter (fixed paper compositor, charcoal/orange titles, camera,
+# object + sketch helpers, mechanism helpers, evidence card, Anton, grain and SFX kit). Legacy plates remain bundled.
 # Usage:  scripts/new_reel.sh TARGET_DIR [DURATION_SECONDS]
 # Then:   put the voice-over at TARGET_DIR/assets/audio/voiceover.mp3 and follow SKILL.md "Workflow".
 set -e; setopt null_glob
@@ -16,4 +16,4 @@ cp "$HERE/templates/PROGRESS_TEMPLATE.md" "$T/PROGRESS.md"
 mkdir -p "$T/transcript"
 # portable in-place edit (BSD sed on macOS and GNU sed on Linux/WSL differ on -i)
 sed -e "s/data-duration=\"10\" data-width/data-duration=\"$D\" data-width/" -e "s/^const END = 10;/const END = $D;/" "$T/index.html" > "$T/index.html.tmp" && mv "$T/index.html.tmp" "$T/index.html"
-echo "new reel at $T ($D s). Next: voice-over -> scripts/transcribe.sh -> BEAT_SHEET.md -> IMAGES_NEEDED.md"
+echo "new notebook-page reel at $T ($D s). Next: voice-over -> scripts/transcribe.sh -> BEAT_SHEET.md -> IMAGES_NEEDED.md"

@@ -6,7 +6,7 @@ Answer anything they ask back before moving on.
 
 ---
 
-> Setup is ready. Now a few questions, all at once, so I can plan your reel. Reply in one message.
+> Setup is ready. Your reel will use the notebook-page look from the supplied reference video by default: warm off-white paper, left binding holes, centre fold, charcoal titles with orange emphasis, and animated photos / sketches. No need to choose the style. Now a few questions, all at once, so I can plan your reel. Reply in one message.
 > Skip any question to keep its **default**.
 >
 > 1. **Topic:** what is the reel about, in one line? (e.g. "Is it bad to drink chai right after food?")

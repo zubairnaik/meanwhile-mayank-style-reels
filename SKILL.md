@@ -1,10 +1,11 @@
 ---
 name: meanwhile-mayank-style-reels
 description: >-
-  Makes 9:16 science / myth-buster explainer Reels and Shorts in the tactile 3D-studio style of Meanwhile
-  Mayank's new reels, the way the approved "Chai & Iron" demo was built: layered sets of cut-out props, a beat
-  every 2 s, a camera that never stops, props that drop and stack, split-flap counters, pinned source cards,
-  big two-line Anton titles, the notebook crease and holes, tactile SFX and a dark-to-calm music switch. For
+  Makes 9:16 science / myth-buster explainer Reels and Shorts in a continuous notebook-page editorial style
+  based on the user's uploaded reference video: warm off-white paper, left binding holes, a subtle centre fold,
+  charcoal condensed titles with orange word emphasis, photographic / 3D visuals and animated hand-drawn diagrams.
+  Every beat visibly progresses, not a slideshow. It preserves the existing free HyperFrames + GSAP + FFmpeg
+  workflow and bundled assets. The older MM tabletop / studio look is optional only when explicitly requested. For
   mechanism or anatomy topics, it improves the same workflow with photoreal 3D-looking layered parts, cutaways,
   matched states, causal component motion and denser frame QC. Free and local (HyperFrames, rembg, whisper.cpp,
   ffmpeg), no paid credits; it does not silently switch to a paid cloud video pipeline. "/meanwhile-mayank-style-reels start"
@@ -18,10 +19,13 @@ description: >-
   further questions and no intermediate approvals.
 ---
 
-# Meanwhile Mayank style reels
+# Notebook-page explainer reels
 
-Turn a voice-over into a reel that looks like a small physical science set filmed on a table: things land,
-stack, light up and get pushed while the camera keeps moving and a two-line title names each phrase.
+Turn a voice-over into a moving editorial notebook page: the same warm paper, binding holes and centre fold remain
+visible while photos, realistic 3D objects, hand-drawn scientific marks and concise charcoal/orange headings evolve
+with every spoken phrase. The page is the set, not a decorative overlay on a tabletop. Use
+`references/notebook_reference_style.md` for the default art direction. Use legacy MM tabletop mode only when the
+user explicitly asks for it.
 
 ## First use — show the topics
 
@@ -103,7 +107,8 @@ first unticked step.
 | `references/script_writing.md` | How to write or check the script: length → words, the 6 steps, the ★ Fix line | When the user has no voice-over yet |
 | `references/motion_vocabulary.md` | Every camera move, prop move and counter, with GSAP values | While writing the beat sheet and the timeline |
 | `references/camera_to_explain.md` | Which camera move explains which kind of line (push = name it, travel = cause → effect, pull-back = how many…), rules, the `look`/`follow`/`shake`/`rack`/`depth` helpers | While filling the beat sheet's Camera column |
-| `references/titles_overlay_worlds.md` | Title sizes, colours and entrance; notebook overlay; the background worlds | Titles and overlay |
+| `references/notebook_reference_style.md` | The user's uploaded notebook-video reference: page look, typography, composition, transitions and motion rules | Before every new reel; default art direction |
+| `references/titles_overlay_worlds.md` | Notebook compositor, charcoal/orange titles and motion; optional legacy tabletop settings | Titles and overlay |
 | `references/sound_and_music.md` | SFX placement, levels, the dark → calm music switch | Sound |
 | `references/mistakes_and_layout.md` | The user's review notes, layout rules, mechanical continuity mistakes and fixes | **Before building and again before showing** |
 | `references/visual_quality_upgrade.md` | How to raise realism and mechanism readability inside this exact free HyperFrames workflow; layered parts, matching states, causal motion and frame audit | Before beat-sheet, image and build work |
@@ -121,78 +126,80 @@ first unticked step.
 
 ---
 
-## 1. Core visual rules (why the first attempt failed and V4 passed)
+## DEFAULT ART DIRECTION — NOTEBOOK PAGE (overrides legacy MM look)
 
-The first attempt was 7 still pictures with a slow zoom: it played like a slideshow. The reference reels are
-**small sets where objects and the camera move on every phrase.** So:
+For every new reel, including science-story mode, follow `references/notebook_reference_style.md` and the current
+starter template. Keep one warm off-white notebook page across the full timeline, with many small left binding holes,
+a subtle centre fold, light watercolor / paper texture, charcoal uppercase titles and one warm-orange emphasis word.
+Place actual photos / 3D assets and fine hand-drawn diagrams on that page. The page itself must not switch to tabletop
+or jewel-tone sets by default.
 
-1. **A scene is layers, never one image.** A *plate* (empty background, nothing in the top 30%, ideally bigger
-   than the frame so the camera can travel), *props* (each object generated alone on flat grey, then cut out
-   into a transparent PNG), and *states* (the same plate or prop with one thing changed: lit/dead coal,
-   open/closed padlock, plain/red map). For a machine or body mechanism, split the hero object into a stable
-   housing/base plus the parts that actually move (wheel/rotor, lever, piston, valve, chain, fluid/signal path).
-   Keep each part as its own layer wherever the source still supports a clean cut-out. Moving separate layers is
-   what makes it feel physical.
-2. **Something in the picture changes every 2 seconds or less.** A prop lands, a state swaps, a hand acts, a
-   fill spreads, a counter rolls, the camera reframes. A slow zoom alone is not a beat.
-3. **The camera is alive, but it is not the only motion.** Every scene sits in a `.cam` wrapper that always
-   drifts (1.00 → 1.05) and makes at least one deliberate move (punch-in, reframe, whip, tilt, zoom-through).
-   A mechanism beat must also contain an object action or state change; a camera push over a static machine
-   does not count as mechanism animation. Shots join by a camera move or an object that carries across the cut,
-   rarely by a plain cut, never by a crossfade.
-   **And the camera explains:** each deliberate move goes to what the voice names, on that word (push in on
-   "tannin", ride the arrow from cause to effect, pull back on "57% log", shake on "lock").
-   Plan it per phrase as `move → target (on "word")` with `references/camera_to_explain.md`.
+The old tabletop measurements, seven-hole overlay, heavy top vignette, neon title glow and mustard / walnut / emerald
+worlds remain documented only for explicitly requested **legacy MM tabletop mode**. Where later legacy examples
+conflict with the notebook reference, this section and `references/notebook_reference_style.md` win.
 
-**4. Mechanism clarity.** Show the cause-and-effect chain in the correct order: input/action → transfer path →
-   moving component → visible result. For a technical object use the shot grammar in
-   `references/visual_quality_upgrade.md`: hero context → close-up → cutaway/exploded view → part movement →
-   full-system payoff. Only show the components needed to explain the current spoken phrase.
+## 1. Core visual rules (notebook page + real motion)
 
-**5. State and identity continuity.** Reuse the same asset IDs, scale, perspective, material, light direction and
-   component geometry across related shots. State B must be derived from or matched to state A; do not ask the
-   image tool to redesign the object between frames. Every animated part needs a named pivot/anchor and a
-   stated direction of motion in the beat sheet.
+The notebook page stays as the visual identity; the story elements move across it. A video made from one still per
+sentence with only a slow zoom is a slideshow.
+
+1. **The page is the set.** Build one consistent off-white paper surface in HTML/CSS. Keep the left binding holes,
+   centre fold, subtle grain and faint watercolor marks visible in every frame. Do not change to walnut, emerald,
+   teal-cloth or mustard tabletop worlds unless legacy mode is explicitly requested.
+2. **Use real story visuals.** Photos, 3D-looking anatomy, cut-out objects and diagrams belong in separate layers on
+   the page. Give them clean crops and natural soft shadows; do not add thick white sticker borders. Keep the title
+   area clear. Hand-drawn line art should be light and purposeful.
+3. **Something meaningful changes every 1.0–1.8 s.** Reveal a photo, move a real object, draw an arrow, underline a
+   word, circle a detail, change a matched state, expose a cutaway, or reframe to a new diagram. Hard maximum gap:
+   2.0 s. A slow camera drift alone is never a beat.
+4. **The camera supports the explanation.** Push in on the thing named, travel from cause to effect, pull back to
+   reveal a complete diagram, or use a short page-content slide / paper wipe between ideas. The notebook frame stays
+   steady; image layers and camera can move beneath the fixed page texture.
+5. **Mechanism clarity.** Show the causal chain in order: input/action → transfer path → moving component → visible
+   result. A mechanism beat needs actual component movement or a matched state change, not only a zoom.
+6. **State and identity continuity.** Reuse the same asset IDs, scale, perspective, material, light direction and
+   geometry across related shots. Each moving part needs a named pivot/anchor and direction in the beat sheet.
+
+Use `references/motion_vocabulary.md` for GSAP actions and `references/camera_to_explain.md` for camera intent.
+The legacy V4 tabletop examples can still teach object timing and layering, but not the default page art direction.
 
 **Motion gate:** `"$MMPY" scripts/qc_motion.py out.mp4` must PASS (median picture motion per 2 s ≥ 6.0 with the
-title zone ignored, ≤ 5% still windows). 11 of the 12 reference reels pass (9.2–12.8 / 0–3%; ref_06 has 6% still);
-V4 scores 7.72 / 0%; the slideshow version 1.73 / 37%. The gate catches a slideshow; it does not prove the style, so rules 1–3 and the review
-still apply.
+title zone ignored, ≤ 5% still windows). This catches long freezes; it does not prove the layout or explanation is
+good. Always inspect the full contact-sheet sequence and play the export.
 
 ## 2. Pacing
 
-| | Reference (per 40 s) | Rule |
-|---|---|---|
-| New set or camera framing | 12–13 | one every ~3 s |
-| Title pairs | 9–15 | one pair per spoken phrase |
-| Longest time with no picture change | ~1.5 s | ≤ 2 s |
-| Hook | 3 setups with an action in the first 4 s | 3 actions before the question title lands |
+| | Notebook reference rule |
+|---|---|
+| Content change | every 1.0–1.8 s; never over 2.0 s |
+| New composition / reframing | about every 2.5–4 s, or sooner when the idea changes |
+| Title anchors | one short phrase per spoken thought; key word turns orange |
+| Hook | 2–3 fast visual actions / reveals in the first 4 s before the main question lands |
+| Page identity | same paper, fold and binding holes in 100% of frames |
 
-Clear the title (0.12 s fade) just before a transition; the next Line 1 comes 0.1–0.3 s after the new shot settles.
+The title clears or changes cleanly at the next thought. A transition may be a drawn line, image crop, page-content
+slide or object carry-through; avoid a plain dissolve as the default.
 
-## 3. The look in one screen (details in `references/titles_overlay_worlds.md`)
+## 3. The look in one screen
 
-- **Titles:** Anton, top-left at x = 97 px, cap top y ≈ 280 px. Line 1 = 92 px warm cream. Line 2 = 140 px,
-  a vertical gradient with a glow of the same hue: pink (danger / big number), peach (story / time / place),
-  gold (question / fact), cyan (science), violet (brain / calm), lime (the fix). Line 2 rises from a mask,
-  blurred → sharp, on the stressed word. 2–4 words per line, Hinglish fine, never subtitles. Each line must fit
-  in 80% of the width: `scripts/fit_titles.py`.
-- **Notebook overlay on every frame:** a strong top vignette, soft fold crease at x = 62.5%, 7 punched holes at
-  x = 4%, grain at 7%. Copy the `#vig` + `#overlay` block from the starter; don't redraw it.
-- **Worlds:** mustard notebook paper (with faint ruled lines), walnut desk, jewel-tone biology (emerald,
-  burgundy, indigo, teal), story sets (room, bed from above, window, street at dusk), real people only from
-  behind, from above or hands only.
-- **Numbers are objects:** a cream split-flap plate with a red double border and a red unit printed on it, or a
-  brass date plate; a fact gets a pinned cream evidence card with real serif text and its real source.
+- **Page:** warm off-white paper, subtle grain, low-opacity blue-grey / beige washes, soft centre fold near x = 50%,
+  and 16–19 small punched holes down the left edge.
+- **Titles:** Anton, charcoal `#252321` with one orange emphasis word `#E46A32`; top-left, compact, one or two lines,
+  no neon glow and no large gradient.
+- **Visuals:** real photos, cut-out props, realistic 3D / anatomy and clear line drawings arranged on the page.
+  Use light pencil-grey doodles and orange only for meaningful emphasis.
+- **Motion:** every ≤2 s use an actual image / object / diagram / text action. Use page-content wipes, drawn paths,
+  object entries, crop moves, before/after reveals and explanatory camera travel.
+- **Audio:** keep the existing voice-first mix, tactile SFX and dark-to-calm switch when the story has a real fix / relief turn.
 
----
+Legacy tabletop mode is documented in `references/titles_overlay_worlds.md`; do not activate it by default.
 
 ## 4. Workflow
 
 Everything is free and local. Run scripts from the skill folder (paths below are relative to it).
 
 1. **Start the reel** (done by `start`, §0). `scripts/new_reel.sh <reel_folder> <seconds>` copies the starter
-   composition, Anton, grain, the world plates, the SFX and the four templates. Default folder: `mm_reels/<topic>_v1`
+   composition, Anton, grain, the SFX and the four templates. Legacy world plates are copied only for optional backward compatibility. Default folder: `mm_reels/<topic>_v1`
    in the current working folder (in AST_BTS: `09_Videos/<ID>/06_Edit/<topic>_v1`). Bring the voice-over in with
    `ffmpeg -i <their file> -ar 48000 -b:a 192k <reel_folder>/assets/audio/voiceover.mp3` (any format works).
    Never reuse an old folder: each attempt is a new `_vN`.
@@ -200,23 +207,25 @@ Everything is free and local. Run scripts from the skill folder (paths below are
    writes `words.tsv` (start, end, word). Find the pauses between phrases; they are the beat boundaries.
    If it warns that a word lasts over 1.5 s, whisper lost sync there (it did on the chai voice at 17–30 s):
    re-run that span alone as it prints, and add the offset back.
-3. **Beat sheet before any image** (`BEAT_SHEET.md`, one row per beat): time, spoken words, title L1 / L2 and
-   colour, set, visual state/keyframe IDs, the moving layer + exact action/pivot, camera (`move → target (on "word")`,
-   from `references/camera_to_explain.md`), SFX, and the rest box
-   (x, y, width) of every object that comes to rest. Tick the checklist at its bottom (≤ 2 s gaps, a framing
-   every ~3 s, a 3-action hook, titles fit, no rest boxes crossing, every number sourced) and **mark the
-   music switch row** (the first "fix" line). **Show the beat sheet to the user and wait for an OK** before
-   asking for images.
-4. **Images: library first.** Look at `assets/library/_preview_props.jpg` and `_preview_plates.jpg`, read
-   `assets/library/CATALOG.md`, and copy every plate or prop that fits into `<reel>/assets/img/` (a padlock,
-   a stomach, a thali, tablets, a tray, a map, a molecule, a clock, a mustard / walnut / emerald world…). List them
-   under "Reused from the library" in `IMAGES_NEEDED.md`. Then write one prompt per plate, prop, state and hand
-   that is still missing (rules are at its top; `examples/chai_v4/IMAGES_NEEDED.md` has 23 prompts that worked). The user generates them with a free tool
+3. **Beat sheet before any image** (`BEAT_SHEET.md`, one row per beat): time, spoken words, compact charcoal title
+   plus its orange emphasis word, the page composition, visual state/keyframe IDs, the moving layer + exact
+   action/pivot, camera intent (`move → target (on "word")`, from `references/camera_to_explain.md`), SFX, and
+   the rest box (x, y, width) of every object that comes to rest. Tick the checklist at its bottom (no meaningful
+   change gap over 2 s, reframe about every 2.5–4 s, 2–3-action hook, title fit, no rest-box collisions, every
+   number sourced) and **mark the music switch row** (the first "fix" line). **Show the beat sheet to the user
+   and wait for an OK** before asking for images.
+4. **Images: page first, library second.** The notebook page is generated by the starter CSS; do not generate a
+   fresh page background for every scene. Read `assets/library/CATALOG.md` and inspect the available image previews.
+   Reuse relevant subject / prop / medical images that fit the topic. Old tabletop plates are optional legacy assets,
+   not default backgrounds. Write one prompt per missing photo / subject / prop / matched state / hand. Prompts must
+   fit the notebook-page composition and leave the top-left title area clear. Keep labels, doodles, arrows and titles
+   in HTML/SVG, not baked into images. The user generates them with a free tool
    (ChatGPT or Gemini: paste one prompt, download the image, save it with the exact file name) into
    `<reel>/assets/images_in/`; tell a beginner exactly that. If they said they can't make images, build from the
    library and code-drawn things only. Never spend credits. Then:
-   - plates: `"$MMPY" scripts/prep_plate.py --all <reel>/assets/images_in <reel>/assets/img` (1080x1920, or an
-     overscan size for travel);
+   - photo inserts / full-frame source images: `"$MMPY" scripts/prep_plate.py --all <reel>/assets/images_in
+     <reel>/assets/img` (1080x1920, or overscan for travel). These are content inserts, not replacements for the
+     fixed notebook-page background;
    - props: `"$MMPY" scripts/cutout.py IN.png <reel>/assets/img/P1_x.png --check`; for pale objects and paper
      sheets add `--mode color`. **Look at every `_check.png`** (dark + yellow) for halos and holes.
    - states: check that A and B line up; if not, make one from the other or shift it. For a moving mechanism,
@@ -225,13 +234,16 @@ Everything is free and local. Run scripts from the skill folder (paths below are
      row in `CATALOG.md`, originals in `sources/`) and run `"$MMPY" scripts/library_preview.py`, so the next reel
      needs fewer new images.
 5. **Build** `index.html` (1080x1920, 30 fps) from the beat sheet, using the starter's helpers (`show`,
-   `drop`, `roll`, `draw`, `whipIn/Out`, `tiltIn/Out`, `title`) and moves copied from
-   `examples/chai_v4/index.html`. Layer order inside a scene: plate → back props → contact shadows → static
-   machine/body → individually moving parts → hands → fluid/signal/heat overlays → particles. Above all scenes:
-   a traveller layer, then `#vig`, titles, the overlay. Give each moving layer an explicit transform origin; use
-   rotation for a real axle, translation for a slider/piston, and a drawn path for a flow/signal. Do not fake
-   several independent actions with one whole-object zoom. All randomness seeded. Before writing the timeline,
-   reread `references/mistakes_and_layout.md` and `references/visual_quality_upgrade.md`.
+   `drop`, `roll`, `draw`, `whipIn/Out`, `tiltIn/Out`, `title`) and motion patterns adapted from
+   `examples/chai_v4/index.html`. The fixed `#paper` page sits behind every scene. Inside each scene, order content
+   layers as: page photo / illustration insert (only when needed) → back props → contact shadows → static
+   machine/body → individually moving parts → hands → fluid/signal/heat overlays → particles. The fixed page
+   details (holes, fold, paper texture) stay consistent across scenes; add titles and a subtle paper-grain overlay
+   above content without a heavy vignette. Give each moving layer an explicit transform origin; use rotation for a
+   real axle, translation for a slider/piston, and a drawn path for a flow/signal. Do not fake several independent
+   actions with one whole-object zoom. Use `roll` only for a deliberately requested counter treatment; for the
+   default look, use a quiet paper callout. All randomness seeded. Before writing the timeline, reread
+   `references/mistakes_and_layout.md` and `references/visual_quality_upgrade.md`.
 6. **Music bed.** `scripts/music_bed.sh assets/music/bgm_dark_epic.mp3 assets/music/circle_lofi.mp3
    <reel>/assets/audio/voiceover.mp3 <switch_s> <length_s> <reel>/assets/audio/bgm_mix.wav` (any other dark /
    calm pair works; check the calm track's first 10 s for a quiet intro and pass its beat as CALM_START).
@@ -283,10 +295,10 @@ Everything is free and local. Run scripts from the skill folder (paths below are
 
 ## 7. Science-story mode (95–120 s body-mystery reels)
 
-The upgrade that makes reels like the 3 reference videos (cochlear implant,
-leg shaking, myopia): same notebook world and title grammar as §3, but a
-longer story-first reel with photoreal 3D anatomy instead of flat cut-out
-props.
+The upgrade that makes longer body-mystery reels (cochlear implant, leg
+shaking, myopia): the same notebook-page reference style and charcoal/orange
+title system as §3, but a longer story-first reel with photoreal 3D anatomy
+and real photographs arranged on the paper.
 
 **When to use it:** the user picks a science-story topic (first-use list at
 the top of this file), or says "science story", "body mystery", "like the
@@ -302,14 +314,13 @@ Timing science (one real study shown on screen) + payoff (the human returns,
 closing line, comment CTA). 95–120 s, ~200–250 words.
 
 **The look** (`references/anatomy_visuals.md` — read it before collecting
-images): glossy 3D anatomy stills + real photographs of people (from behind,
-from above, hands only — never a face at the camera), cross-section peels,
-zoom-throughs along the mechanism path, glowing signal flow, red-circle
-highlights, split-flap numbers, a growing object (shoes, calendar) for
-age/time. Free pipeline: stills + camera moves + glow overlays in HyperFrames
-(or Remotion) — true 3D animation is not feasible free on a CPU-only VM, so
-Blender gives hero stills only, never motion. AI image generation is second
-choice (free-tier 429 quota risk — generate early, keep every good still).
+images): realistic 3D anatomy stills + real photographs arranged on the
+notebook page, cross-section peels, zoom-throughs along the mechanism path,
+hand-drawn signal routes, orange circle / underline highlights, simple
+source cards, and a growing object (shoes, calendar) for age / time. The
+existing HyperFrames + GSAP pipeline moves separate layers, draws paths and
+uses camera travel; it is layered 2.5D, not a fully rigged anatomical
+simulation. Keep paper, holes and fold visible through every shot.
 
 **Workflow (direct — hard rule 8, no gates):**
 1. Topic picked → write the script from

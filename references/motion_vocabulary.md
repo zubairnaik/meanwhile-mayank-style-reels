@@ -1,4 +1,10 @@
-# Motion vocabulary: camera moves, prop moves, counters
+# Motion vocabulary
+
+**Default style:** notebook-page composition. The stronger glows, metallic counters and split-flap treatments below are
+optional legacy effects only; use simple paper callouts and restrained orange sketch accents unless the user asks for
+that older treatment.
+
+Historical measurements and helper names below are retained for compatibility; they do not change the visual default.
 
 What the reference reels do and how to build each move in GSAP (all on the one paused timeline). Values marked *(m)* were measured, *(s)* read off contact sheets; the rest are starting values to tune by eye. Every helper named here (`drop`, `roll`, `draw`, `whipIn`, `tiltIn`, `title`) is in `templates/starter/index.html` and `examples/chai_v4/index.html`.
 
@@ -44,12 +50,12 @@ Which move to use for which line, and the `look` / `follow` / `shake` / `rack` /
 | **Ambient life** | dust in light beams, bubbles rising, sparks, confetti | 10–25 small elements on slow seeded drifts; keeps frames alive between beats |
 
 ### 3c. Counters (physical, not a UI widget)
-- **Split-flap plate:** cream plate (`#F3E6CC`) with a thin red double border, dark tiles (`#2B2118`) with
+- **Legacy split-flap plate (optional only):** cream plate (`#F3E6CC`) with a thin red double border, dark tiles (`#2B2118`) with
   cream digits, and a **bold red unit label printed on the plate** (`OILS`, `/100`, `%`). Slight
   rotation (−2°) and a soft drop shadow, so it reads as an object on the table.
-- **Date plate:** brass/wood frame, tiles `14 | JANUARY | 2024`, the month tile in red.
-- Digits roll as vertical strips, blurred while moving and sharp at the end; one `metal_click` per digit
-  settle.
+- **Legacy date plate only:** brass/wood frame, tiles `14 | JANUARY | 2024`, the month tile in red.
+- In that optional legacy counter treatment, digits roll as vertical strips, blurred while moving and sharp at the end;
+  use one `metal_click` per digit settle. In notebook mode, show sourced dates and numbers as plain paper callouts.
 - Avoid the chai demo's red frame with a grey caption under it (`ANEMIA IN INDIA`): it reads as UI.
 
 

@@ -1,3 +1,5 @@
+> **Historical comparison only.** These notes compare the earlier MM tabletop look with its source references. They do not override the notebook-page default in `SKILL.md`.
+
 # What the Antigravity skill's chai demo missed vs the reference — checked 2026-11-23
 
 Compared: `09_Videos/Copy MeanWhileMayank/Skill_And_Test/generated_videos/chai_iron_myth_demo_v2_voiced.mp4` (contact sheet: `MM_Style_Skill/reference_sheets/chai_iron_myth_demo_v2_voiced_0-40s.jpg`) (39.5 s) against

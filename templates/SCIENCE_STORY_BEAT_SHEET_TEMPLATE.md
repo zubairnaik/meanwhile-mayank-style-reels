@@ -2,10 +2,11 @@
 
 Topic: ____________________  Length: _____ s  Study: ____________________
 
-One row per beat. A beat is one phrase — never more than ~2 s without a
-picture change. Tick the checklist at the bottom before asking for images.
+One row per beat. A beat is one phrase — never more than 1.8 s without a
+meaningful content change (hard maximum 2 s). The same notebook page stays
+visible throughout. Tick the checklist before image work.
 
-| Time | Act | Spoken words | Title L1 / L2 (colour) | Set / world | Continuity ID + state | Moving part + pivot/action | Camera (move → target, on "word") | SFX |
+| Time | Act | Spoken words | Charcoal title + orange emphasis | Page composition | Continuity ID + state | Moving part / sketch action | Camera / transition | SFX |
 |------|-----|--------------|------------------------|-------------|-----------------------|---------------------------|-----------------------------------|-----|
 | 0:00 | 1 Hook | | / (cream) | | <human/object ID + start state> | <visible action> | | |
 | | 2 Question | | / (gold) | | | | | |
@@ -26,8 +27,10 @@ picture change. Tick the checklist at the bottom before asking for images.
 - [ ] Fix is parts in order, each part appears on its own beat
 - [ ] One real study on screen (title + authors + journal) — no unsourced number
 - [ ] A growing object shows time/age (shoes, calendar, height mark)
-- [ ] No picture unchanged for > 2 s; a framing change every ~3 s
-- [ ] Titles fit 80% width (`scripts/fit_titles.py`); 2–4 words per line
+- [ ] Notebook page stays consistent in every frame; 16–19 left holes and subtle centre fold remain visible
+- [ ] No meaningful picture change gap > 1.8 s; a reframing / composition change about every 2.5–4 s
+- [ ] Titles use charcoal + one orange emphasis word; fit the top-left title zone (`scripts/fit_titles.py`)
+- [ ] Each beat contains a real image / object / sketch action; not only camera drift
 - [ ] No rest boxes crossing; no face looking at the camera
 - [ ] Recurring objects keep the same continuity ID, geometry, scale, camera angle and light
 - [ ] Moving parts are separated from static housings; each pivot/anchor and motion direction is written down

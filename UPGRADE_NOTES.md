@@ -1,27 +1,25 @@
-# Upgrade notes — source skill preserved
+# Upgrade notes — notebook-page style upgrade
 
-This archive is an upgrade of the user-provided `meanwhile-mayank-style-reels` skill, not a replacement skill.
-The original `start` / `continue` commands, classic MM mode, science-story mode, questions, approval gates,
-asset library, music switch, starter composition, HyperFrames rendering route and no-paid-credits rule remain.
+This archive keeps the existing `meanwhile-mayank-style-reels` skill and its local HyperFrames + GSAP + FFmpeg workflow. It changes the default visual direction to match the user's uploaded notebook-style reference video.
 
-## What was improved inside the existing workflow
+## What changed
 
-- Added a mechanism/anatomy visual-quality reference that fits the original tactile studio / notebook look.
-- Expanded beat sheets with continuity IDs, image states, moving-layer actions and pivots.
-- Improved image prompts so related states keep the same angle, geometry, lighting, scale and materials.
-- Added reusable GSAP helpers to the existing starter: `spinPart`, `slidePart`, `clampPair` and `swapState`.
-- Added mechanism-specific motion, camera, cutaway, exploded-view and physical-readability rules.
-- Added `frame_audit.py`, which scans every decoded frame numerically and writes CSV/JSON diagnostics.
-- Updated `contact_sheet.sh` to produce a dense default 2 fps visual review sheet.
-- Updated the skill and guide to require the final frame audit and dense visual review before delivery.
+- Locked a consistent warm off-white notebook page as the default set: subtle paper grain / watercolor wash, many small left binding holes and a soft centre fold.
+- Replaced the default neon / glowing title treatment with charcoal condensed titles and one warm-orange emphasis word.
+- Updated the starter HTML/CSS so the paper page stays fixed while scene content, photos, props and diagrams animate above it.
+- Added hand-drawn SVG path examples to the starter and retained the existing camera, object and mechanism helpers.
+- Updated beat-sheet and image-prompt templates to plan the same page across the video and avoid generating a new full-frame page background for every scene.
+- Added `references/notebook_reference_style.md` as the authoritative analysis of the uploaded reference clip.
+- Updated science-story anatomy guidance to use the same page identity.
+- Updated title-fit measurements for the charcoal/orange notebook title system.
 
-## What was deliberately not changed
+## What stays
 
-- No mandatory Nano Banana, Google Flow, paid image-to-video tool, cloud render or new 3D engine.
-- No replacement of the original HyperFrames + GSAP + FFmpeg workflow.
-- No deletion of the original assets, examples, scripts, references or templates.
-- No claim that layered stills become a fully rigged or physics-simulated 3D scene. The route remains layered 2.5D;
-  strong 3D-looking stills and separated parts can improve its appearance and motion, but do not create hidden geometry.
+- Existing local rendering tools, scripts, bundled assets, music and SFX remain in the package.
+- Mechanism continuity, matched states, separate moving components, pivot notes and frame-audit rules remain.
+- The older MM tabletop / studio design remains available as an explicitly requested legacy option, but it is no longer the default.
+- No new renderer, repository, plugin, model, asset pack or paid cloud pipeline is required.
 
-The original package's files are retained; two focused reference/utility files were added, and the existing docs,
-templates, starter and contact-sheet script were improved in place.
+## Reference-derived design rules
+
+The uploaded example is a vertical 720×1280 video lasting about 94.27 seconds. Its dominant visual identity is a consistent light notebook page, a left row of small binding holes, a subtle central fold, charcoal uppercase title text with orange emphasis, sketch-like line art and changing photographic / illustrative inserts. The revised skill treats the notebook page as the set itself rather than a small overlay on dark tabletop worlds.

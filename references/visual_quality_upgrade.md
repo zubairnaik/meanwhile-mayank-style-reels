@@ -1,19 +1,19 @@
-# Visual quality upgrade — keep the original MM workflow, raise the finish
+# Visual quality upgrade — notebook page first, existing pipeline retained
 
-This reference improves the skill's existing free/local route. It does **not** replace HyperFrames, the starter
-composition, the asset library, the beat-sheet gates, the title/overlay system, the music workflow or the user
-review step. Do not require Google Flow, Nano Banana, Blender, a cloud render farm or paid video credits. The
+The default composition is now the user's notebook-page reference style. Keep the existing free/local HyperFrames
+route, asset library, beat-sheet gates, music workflow and review step. Do not require extra software, repositories,
+plugins, models, asset packs, cloud rendering or paid video credits. Read `notebook_reference_style.md` first. The
 existing workflow continues to use generated stills, cut-outs, HTML/SVG layers, GSAP motion, HyperFrames and FFmpeg.
 
 ## 1. Visual target inside this skill
 
-Keep the physical tabletop / studio-exhibit world, the notebook fold and holes, two-line Anton titles, tactile
-sound and dark-to-calm music switch. Improve the actual pictures and actions:
+Keep the warm notebook page, left binding holes, subtle centre fold, charcoal/orange Anton titles, tactile sound and
+dark-to-calm music switch. Improve the actual pictures and actions:
 
 - Use premium CGI-looking props and anatomy stills: believable form, clean silhouette, realistic material response,
   directional key light, restrained rim light and grounded contact shadow.
-- Use the existing mustard, walnut and jewel-tone worlds as the consistent stage. Do not introduce a random new
-  visual style halfway through a reel.
+- Use the notebook page as the consistent stage. Photos, 3D visuals and mechanism layers sit on top of it; do not
+  introduce tabletop / jewel-tone full-frame worlds unless the user requests legacy mode.
 - Use close mechanical details only when they explain the narration: bearing, hinge, piston, valve, rotor, chain,
   spring, fluid route, nerve or anatomical pathway.
 - Keep the physical object recognizable in wide, close and cutaway views. Match its silhouette, material and
@@ -47,8 +47,10 @@ For every asset family, write a continuity key in `IMAGES_NEEDED.md`, e.g. `BRAK
 - State pairs are `A = rest/open/off` and `B = active/closed/on`; use `C = result` only if a third state is required.
   If the pair cannot be aligned reliably, use a single image and draw the change as a code overlay rather than
   compositing misaligned geometry.
-- Neutral grey background for cut-out props; check the alpha edge on both dark walnut and mustard backgrounds.
-- Background plates keep the existing 30% title-safe area and must be overscanned for camera travel.
+- For cut-out props, use a neutral background and inspect the alpha edge on the actual pale notebook page plus one
+  darker diagnostic background. Use a soft grounded shadow so the cutout sits naturally on paper.
+- Default notebook page is CSS-generated and fixed; subject photos / image windows must leave the top-left title zone
+  clear. Overscan only the content layer that needs camera travel, not the notebook texture itself.
 - Never bake text, arrows, labels, measurements, source cards or UI into the image. Draw those in HTML/SVG.
 
 ## 4. Animation rules

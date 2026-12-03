@@ -4,79 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1080, height=1920">
 <!-- Meanwhile Mayank style reel — STARTER (skill: meanwhile-mayank-style-reels).
-     Three demo scenes show the core camera/title/prop helpers. Mechanism-layer helpers are defined below as reusable
-     wrappers; test their pivot/alignment in a short proof shot before full use. Replace the scenes with your beat sheet; keep the CSS,
-     the helpers, the titles block, the notebook overlay and the audio layout.
+     Notebook-page starter: the page, holes, fold and paper grain stay fixed while content layers animate.
+     Three demo scenes show title, prop, camera and sketch helpers. Replace scenes with the beat sheet; keep the
+     notebook compositor, helpers, title block and audio layout. Mechanism helpers are reusable wrappers; test pivots.
      Full worked film to copy moves from: examples/chai_v4/index.html -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <style>
 @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf") format("truetype"); font-display: block; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 1080px; height: 1920px; overflow: hidden; background: #120b06; }
-#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #120b06; font-family: "Anton", sans-serif; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #e9e4d9; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #eee9df; font-family: "Anton", sans-serif; }
 
-/* ---------- scenes + camera (one .cam per scene, one transformOrigin per scene) ---------- */
-.scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
-.cam { position: absolute; inset: 0; }
-.bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
-.ruled { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 40px, rgba(70,45,0,.07) 40px 41px); }
-.pw { position: absolute; filter: drop-shadow(0 22px 26px rgba(0,0,0,.45)) drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
-.pw img { display: block; width: 100%; height: auto; }
+/* ---------- the notebook page is the set: fixed across all scenes ---------- */
+#paper { position:absolute; inset:0; z-index:0; overflow:hidden;
+  background:
+    radial-gradient(ellipse at 77% 31%, rgba(126,166,184,.22) 0%, rgba(126,166,184,.10) 23%, transparent 43%),
+    radial-gradient(ellipse at 12% 78%, rgba(194,178,155,.20) 0%, transparent 38%),
+    radial-gradient(ellipse at 52% 96%, rgba(142,164,170,.11) 0%, transparent 34%),
+    linear-gradient(104deg, #f0ede5 0%, #eae6dc 51%, #f1ede4 100%);
+}
+#paper::before { content:""; position:absolute; inset:0; opacity:.16; pointer-events:none;
+  background: repeating-linear-gradient(0deg, rgba(76,67,55,.06) 0 1px, transparent 1px 5px),
+              repeating-linear-gradient(90deg, rgba(255,255,255,.25) 0 1px, transparent 1px 7px);
+  mix-blend-mode:multiply;
+}
+#paper::after { content:""; position:absolute; inset:0; pointer-events:none;
+  box-shadow: inset 0 0 72px rgba(64,52,39,.11), inset 0 0 12px rgba(80,66,48,.08);
+}
 
-/* ---------- titles: Anton, x 97, Line 1 92 px cream, Line 2 140 px gradient + glow ---------- */
-#titles { position: absolute; inset: 0; z-index: 85; pointer-events: none; }
-.title { position: absolute; left: 97px; top: 272px; opacity: 0; }
-.l1 { font-size: 92px; letter-spacing: .015em; line-height: .95; color: #FCEEDA; white-space: nowrap;
-      text-shadow: 0 0 18px rgba(255,214,160,.55), 0 2px 6px rgba(0,0,0,.45); }
-.l2-mask { overflow: hidden; padding: 4px 40px 10px 0; margin-right: -40px; }
-.l2 { font-size: 140px; letter-spacing: .03em; line-height: .98; white-space: nowrap; color: transparent;
-      -webkit-background-clip: text; background-clip: text; }
-.g-pink   { filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(253,98,114,.55)); }  .g-pink .l2   { background-image: linear-gradient(180deg,#FE949F 12%,#FD6272 88%); }
-.g-peach  { filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(253,123,47,.5)); }   .g-peach .l2  { background-image: linear-gradient(180deg,#FEAC70 12%,#FD7B2F 88%); }
-.g-gold   { filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(252,190,81,.5)); }   .g-gold .l2   { background-image: linear-gradient(180deg,#FDDE99 12%,#FCBE51 88%); }
-.g-cyan   { filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(113,250,253,.45)); } .g-cyan .l2   { background-image: linear-gradient(180deg,#D4F9F9 12%,#71FAFD 88%); }
-.g-lime   { filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(155,232,48,.45)); }  .g-lime .l2   { background-image: linear-gradient(180deg,#E6FF9E 12%,#9BE830 88%); }
-.g-violet { filter: drop-shadow(0 3px 5px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(142,107,255,.5)); } .g-violet .l2 { background-image: linear-gradient(180deg,#D9C8FF 12%,#8E6BFF 88%); }
+/* ---------- scenes + camera ---------- */
+.scene { position:absolute; inset:0; z-index:10; opacity:0; overflow:hidden; }
+.cam { position:absolute; inset:0; }
+.pw { position:absolute; filter: drop-shadow(0 15px 18px rgba(44,39,32,.20)) drop-shadow(0 3px 4px rgba(44,39,32,.14)); }
+.pw img { display:block; width:100%; height:auto; }
+.sketch { position:absolute; inset:0; width:1080px; height:1920px; overflow:visible; pointer-events:none; }
+.sketch path, .sketch circle { fill:none; stroke:#7c8d95; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; opacity:.48; }
+.sketch .accent { stroke:#e46a32; stroke-width:6; opacity:.78; }
 
-/* ---------- physical split-flap counter plate ---------- */
-.plate { position: absolute; display: flex; align-items: center; gap: 10px; padding: 16px 22px; background: #F3E6CC;
-         border: 3px solid #C8202F; outline: 2px solid #C8202F; outline-offset: -11px; border-radius: 10px;
-         box-shadow: 0 18px 30px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.6); }
-.tile { width: 86px; height: 120px; overflow: hidden; background: linear-gradient(#3a2c20,#211810); border-radius: 6px;
-        box-shadow: inset 0 0 0 2px rgba(0,0,0,.5), inset 0 -2px 0 rgba(255,255,255,.08); position: relative; }
-.tile::after { content: ""; position: absolute; left: 0; right: 0; top: 59px; height: 2px; background: rgba(0,0,0,.6); }
-.strip div { height: 120px; line-height: 120px; text-align: center; font-size: 96px; color: #F3E6CC; }
-.unit { font-size: 100px; color: #C8202F; line-height: 1; padding-left: 6px; }
+/* ---------- notebook title: charcoal ink + one orange emphasis line ---------- */
+#titles { position:absolute; inset:0; z-index:80; pointer-events:none; }
+.title { position:absolute; left:88px; top:228px; width:900px; opacity:0; }
+.l1 { font-size:78px; letter-spacing:.012em; line-height:.96; color:#252321; white-space:nowrap; text-shadow:none; }
+.l2-mask { overflow:hidden; padding:2px 26px 7px 0; margin-right:-26px; }
+.l2 { font-size:96px; letter-spacing:.012em; line-height:.98; white-space:nowrap; color:#e46a32; background:none; -webkit-background-clip:initial; background-clip:initial; }
+.g-pink,.g-peach,.g-gold,.g-cyan,.g-lime,.g-violet { filter:none; }
+.g-pink .l2,.g-peach .l2,.g-gold .l2,.g-cyan .l2,.g-lime .l2,.g-violet .l2 { color:#e46a32; background:none; }
 
-/* ---------- evidence card (real HTML text, serif, >= 28 px) ---------- */
-.card { position: absolute; width: 620px; padding: 30px 34px 28px; background: #F6EEDC; color: #2a1d12; opacity: 0;
-        font-family: Georgia, "Times New Roman", serif; box-shadow: 0 24px 40px rgba(0,0,0,.5); border-radius: 4px; }
-.card .src { font-size: 28px; letter-spacing: .08em; text-transform: uppercase; color: #8a2b1e; font-weight: bold; }
-.card .hl  { font-size: 38px; line-height: 1.15; margin-top: 10px; font-weight: bold; }
-.card .by  { font-size: 28px; margin-top: 12px; color: #6b5a48; }
-.pin { position: absolute; left: 290px; top: -22px; width: 44px; height: 44px; border-radius: 50%;
-       background: radial-gradient(circle at 35% 35%, #ff8a8a, #d0182b 55%, #7a0613); box-shadow: 0 8px 10px rgba(0,0,0,.45); }
-.spot { position: absolute; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, rgba(255,226,140,.55), rgba(255,200,80,0)); }
+/* ---------- restrained paper statistic + source note ---------- */
+.stat-note { position:absolute; width:560px; padding:22px 28px 24px; background:rgba(249,247,239,.94); color:#292723;
+  border-left:5px solid #e46a32; box-shadow:0 12px 24px rgba(52,43,31,.13); }
+.stat-note .eyebrow { font: bold 25px Georgia,"Times New Roman",serif; text-transform:uppercase; letter-spacing:.09em; color:#777064; }
+.stat-note .metric { margin-top:5px; font: 108px/1 "Anton",sans-serif; color:#252321; }
+.stat-note .caption { margin-top:5px; font: 27px/1.2 Georgia,"Times New Roman",serif; color:#514b42; }
+.card { position:absolute; width:620px; padding:28px 32px 26px; background:#f8f5ec; color:#292723; opacity:0;
+  font-family:Georgia,"Times New Roman",serif; border:1px solid rgba(63,55,44,.24); box-shadow:0 18px 28px rgba(52,43,31,.17); border-radius:2px; }
+.card .src { font-size:27px; letter-spacing:.07em; text-transform:uppercase; color:#b8562c; font-weight:bold; }
+.card .hl { font-size:37px; line-height:1.15; margin-top:10px; font-weight:bold; }
+.card .by { font-size:27px; margin-top:12px; color:#71685b; }
+.pin { position:absolute; left:290px; top:-18px; width:34px; height:34px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #ffb07b, #e46a32 58%, #8d3518); box-shadow:0 5px 7px rgba(52,43,31,.24); }
+.spot { position:absolute; border-radius:50%; opacity:0; background:radial-gradient(closest-side, rgba(228,106,50,.23), rgba(228,106,50,0)); }
 
-/* ---------- notebook overlay: top vignette, crease at 62.5%, 7 holes, grain ---------- */
-#vig { position: absolute; inset: 0; z-index: 70; pointer-events: none;
-       background: linear-gradient(180deg, rgba(20,10,0,.78) 0%, rgba(20,10,0,.55) 18%, rgba(0,0,0,0) 34%),
-                   radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 58%, rgba(0,0,0,.42) 100%); }
-#overlay { position: absolute; inset: 0; z-index: 90; pointer-events: none; }
-.crease { position: absolute; top: 0; bottom: 0; left: 660px; width: 30px;
-          background: linear-gradient(90deg, rgba(0,0,0,0) 0px, rgba(0,0,0,.16) 4px, rgba(0,0,0,.16) 11px, rgba(0,0,0,0) 15px,
-                                             rgba(255,255,255,0) 17px, rgba(255,255,255,.14) 20px, rgba(255,255,255,.14) 25px, rgba(255,255,255,0) 28px); }
-.hole { position: absolute; left: 31px; width: 24px; height: 24px; border-radius: 50%; background: rgba(20,12,6,.78);
-        box-shadow: inset 0 3px 4px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.2); }
-.grain { position: absolute; inset: 0; background: url("assets/img/grain.png"); opacity: .07; mix-blend-mode: overlay; }
+/* ---------- soft paper edge + centre fold + many binding holes ---------- */
+#vig { position:absolute; inset:0; z-index:65; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 66%, rgba(46,38,28,.11) 100%); }
+#overlay { position:absolute; inset:0; z-index:90; pointer-events:none; }
+.crease { position:absolute; top:0; bottom:0; left:526px; width:34px;
+  background:linear-gradient(90deg, transparent 0, rgba(69,58,43,.055) 7px, rgba(69,58,43,.12) 15px, transparent 19px,
+                                      rgba(255,255,255,.13) 23px, rgba(255,255,255,.18) 27px, transparent 34px); }
+.hole { position:absolute; left:32px; width:16px; height:16px; border-radius:50%; background:rgba(37,34,29,.76);
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.60), 0 1px 0 rgba(255,255,255,.35); }
+.grain { position:absolute; inset:0; background:url("assets/img/grain.png"); opacity:.045; mix-blend-mode:multiply; }
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+<div id="paper" aria-hidden="true"></div>
 
-<!-- ===== A 0.00–3.30  mustard notebook: coins drop & stack into a column, punch-in (drop & settle, stack) ===== -->
+<!-- ===== A 0.00–3.30  notebook page: a small object stack builds while a pencil route draws in ===== -->
 <div id="sA" class="scene"><div class="cam" id="camA">
-  <img class="bg" src="assets/img/B11_mustard_paper.jpg" alt=""><div class="ruled"></div>
+  <svg class="sketch" viewBox="0 0 1080 1920" aria-hidden="true">
+    <path class="draw" id="doodleA" d="M145 1035 C205 960 280 990 325 930 S430 875 476 925 S535 1035 610 1015"/>
+    <path class="draw accent" id="doodleA2" d="M180 1120 C255 1085 300 1090 354 1055"/>
+  </svg>
   <div class="pw" id="c0" style="left:360px; top:1400px; width:360px;"><img src="assets/img/demo_coin.png" alt=""></div>
   <div class="pw" id="c1" style="left:360px; top:1370px; width:360px;"><img src="assets/img/demo_coin.png" alt=""></div>
   <div class="pw" id="c2" style="left:360px; top:1340px; width:360px;"><img src="assets/img/demo_coin.png" alt=""></div>
@@ -85,13 +95,15 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #120b0
   <div class="pw" id="c5" style="left:360px; top:1250px; width:360px;"><img src="assets/img/demo_coin.png" alt=""></div>
 </div></div>
 
-<!-- ===== B 3.10–6.70  walnut desk: whip in, counter plate rolls to 57 %, evidence card slides up (counter, card) ===== -->
+<!-- ===== B 3.10–6.70  same page: sourced paper statistic and evidence note reveal ===== -->
 <div id="sB" class="scene"><div class="cam" id="camB">
-  <img class="bg" src="assets/img/B6_walnut_desk.jpg" alt="">
-  <div class="plate" id="pB" style="left:300px; top:720px;">
-    <div class="tile"><div class="strip" id="sBa" data-layout-ignore></div></div>
-    <div class="tile"><div class="strip" id="sBb" data-layout-ignore></div></div>
-    <span class="unit">%</span>
+  <svg class="sketch" viewBox="0 0 1080 1920" aria-hidden="true">
+    <path class="draw" id="doodleB" d="M155 1260 C250 1215 325 1235 390 1198 S535 1168 625 1195"/>
+  </svg>
+  <div class="stat-note" id="pB" style="left:280px; top:700px;">
+    <div class="eyebrow">Example statistic · source it</div>
+    <div class="metric">57%</div>
+    <div class="caption">Replace with the exact finding and its population.</div>
   </div>
   <div class="card" id="cardB" style="left:230px; top:1120px;"><div class="pin"></div>
     <div class="src">SOURCE · YEAR</div>
@@ -100,36 +112,48 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #120b0
   </div>
 </div></div>
 
-<!-- ===== C 6.40–10.00  emerald tiles: tilt in, spotlight, red arrow draws into the target, tick below (draw-on, spotlight)
+<!-- ===== C 6.40–10.00  same page: target appears, route draws to it, result is marked
      + the camera EXPLAINS: push to the coin, ride the arrow, push to the tick, shake on the hit (look/follow/shake) ===== -->
 <div id="sC" class="scene"><div class="cam" id="camC"><div class="shake" style="position:absolute; inset:0;">
-  <img class="bg" src="assets/img/B10_emerald_tiles.jpg" alt="">
   <div class="spot" id="spotC" style="left:340px; top:900px; width:640px; height:640px;"></div>
   <div class="pw" id="coinC" style="left:480px; top:1110px; width:360px;"><img src="assets/img/demo_coin.png" alt=""></div>
   <svg style="position:absolute; inset:0; width:1080px; height:1920px; overflow:visible;" viewBox="0 0 1080 1920">
-    <defs><filter id="fShadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity=".35"/></filter>
-      <filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-    <path class="draw" id="arrowPathC" d="M 250 1000 C 290 830, 480 830, 560 1080" fill="none" stroke="#E3243B" stroke-width="18" stroke-linecap="round" filter="url(#fShadow)"/>
-    <g transform="translate(560 1080) rotate(68)"><polygon id="arrowHeadC" points="34,0 -18,-26 -18,26" fill="#E3243B" filter="url(#fShadow)" opacity="0"/></g>
-    <path class="draw" id="tickC" d="M 590 1390 L 640 1440 L 740 1330" fill="none" stroke="#3BE07A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" filter="url(#fGlow)"/>
+    <defs><filter id="fShadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity=".22"/></filter></defs>
+    <path class="draw" id="arrowPathC" d="M 250 1000 C 290 830, 480 830, 560 1080" fill="none" stroke="#E46A32" stroke-width="11" stroke-linecap="round" filter="url(#fShadow)"/>
+    <g transform="translate(560 1080) rotate(68)"><polygon id="arrowHeadC" points="34,0 -18,-26 -18,26" fill="#E46A32" filter="url(#fShadow)" opacity="0"/></g>
+    <path class="draw" id="tickC" d="M 590 1390 L 640 1440 L 740 1330" fill="none" stroke="#E46A32" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
 </div></div></div>
 
 <div id="vig" data-layout-allow-occlusion></div>
 
-<!-- ===== TITLES: one pair per spoken phrase. Measure with scripts/fit_titles.py ===== -->
+<!-- ===== NOTEBOOK TITLES: charcoal phrase + orange emphasis. Measure with scripts/fit_titles.py ===== -->
 <div id="titles">
-  <div class="title" id="T1"><div class="l1">LINE ONE SETUP</div><div class="l2-glow g-gold"><div class="l2-mask"><div class="l2">PUNCH WORD?</div></div></div></div>
-  <div class="title" id="T2"><div class="l1">BIG NUMBER</div><div class="l2-glow g-pink"><div class="l2-mask"><div class="l2">57% SAY YES</div></div></div></div>
-  <div class="title" id="T3"><div class="l1">THE MECHANISM</div><div class="l2-glow g-cyan"><div class="l2-mask"><div class="l2">GOES HERE</div></div></div></div>
+  <div class="title" id="T1"><div class="l1">THE FIRST CLUE</div><div class="l2-glow"><div class="l2-mask"><div class="l2">STARTS HERE</div></div></div></div>
+  <div class="title" id="T2"><div class="l1">OVER TIME</div><div class="l2-glow"><div class="l2-mask"><div class="l2">THE CHANGE</div></div></div></div>
+  <div class="title" id="T3"><div class="l1">FOLLOW THE PATH</div><div class="l2-glow"><div class="l2-mask"><div class="l2">TO THE RESULT</div></div></div></div>
 </div>
 
-<!-- ===== NOTEBOOK OVERLAY (always on top) ===== -->
+<!-- ===== NOTEBOOK PAPER DETAIL (fixed across scenes) ===== -->
 <div id="overlay" data-layout-allow-occlusion>
   <div class="crease"></div>
-  <div class="hole" style="top:288px"></div><div class="hole" style="top:508px"></div><div class="hole" style="top:728px"></div>
-  <div class="hole" style="top:948px"></div><div class="hole" style="top:1168px"></div><div class="hole" style="top:1388px"></div>
-  <div class="hole" style="top:1608px"></div>
+  <div class="hole" style="top:135px"></div>
+  <div class="hole" style="top:235px"></div>
+  <div class="hole" style="top:335px"></div>
+  <div class="hole" style="top:435px"></div>
+  <div class="hole" style="top:535px"></div>
+  <div class="hole" style="top:635px"></div>
+  <div class="hole" style="top:735px"></div>
+  <div class="hole" style="top:835px"></div>
+  <div class="hole" style="top:935px"></div>
+  <div class="hole" style="top:1035px"></div>
+  <div class="hole" style="top:1135px"></div>
+  <div class="hole" style="top:1235px"></div>
+  <div class="hole" style="top:1335px"></div>
+  <div class="hole" style="top:1435px"></div>
+  <div class="hole" style="top:1535px"></div>
+  <div class="hole" style="top:1635px"></div>
+  <div class="hole" style="top:1735px"></div>
   <div class="grain"></div>
 </div>
 
@@ -154,15 +178,14 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #120b0
 window.__timelines = window.__timelines || {};
 const END = 10;      /* = root data-duration */
 
-/* fill counter strips (0-9 twice) and prime draw-on strokes */
-document.querySelectorAll(".strip").forEach(s => { for (let i = 0; i < 20; i++) { const d = document.createElement("div"); d.textContent = i % 10; s.appendChild(d); } });
+/* Prime draw-on strokes. The roll helper remains available only for an explicitly requested legacy counter. */
 document.querySelectorAll(".draw").forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.opacity = 0; });
 
 const tl = gsap.timeline({ paused: true });
 const ROW = 120;
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;   /* seeded: identical every render */
 
-/* ---------- helpers (same as the approved V4 chai demo) ---------- */
+/* ---------- helpers (adapted from the approved V4 demo; default page styling stays notebook-led) ---------- */
 function show(sel, t0, t1) { tl.set(sel, { opacity: 1 }, t0); if (t1 != null) tl.set(sel, { opacity: 0 }, t1); }
 function whipIn(sel, t)  { tl.fromTo(sel, { x: 1080, filter: "blur(16px)" }, { x: 0, filter: "blur(0px)", duration: 0.28, ease: "power3.out" }, t); }
 function whipOut(sel, t) { tl.to(sel, { x: -1080, filter: "blur(16px)", duration: 0.28, ease: "power3.in" }, t); }
@@ -248,19 +271,21 @@ show("#sA", 0, 3.30);
 tl.set("#camA", { transformOrigin: "540px 1350px" }, 0);
 tl.fromTo("#camA", { scale: 1 }, { scale: 1.05, duration: 2.0, ease: "none" }, 0);
 ["#c0", "#c1", "#c2", "#c3", "#c4", "#c5"].forEach((c, i) => drop(c, 0.10 + i * 0.30, (rnd() - 0.5) * 40));
+draw("#doodleA", 0.30, 1.15); draw("#doodleA2", 1.45, 0.60);
 tl.to("#camA", { scale: 1.35, duration: 0.40, ease: "expo.out" }, 2.10);
 tl.to("#camA", { scale: 1.40, duration: 0.70, ease: "none" }, 2.50);
 whipOut("#sA", 3.10);
 
-/* ===== B 3.10–6.70: whip in, plate drops, digits roll to 57, card slides up, pin pops ===== */
+/* ===== B 3.10–6.70: whip in, paper statistic rises, source card and pencil path reveal ===== */
 show("#sB", 3.10, 6.70);
 whipIn("#sB", 3.10);
 tl.set("#camB", { transformOrigin: "540px 1000px" }, 3.10);
 tl.fromTo("#camB", { scale: 1 }, { scale: 1.05, duration: 2.6, ease: "none" }, 3.10);   /* drift ends where the reframe starts */
-tl.fromTo("#pB", { y: -1500, rotation: -8 }, { y: 0, rotation: -2, duration: 0.45, ease: "power4.in" }, 3.35);
-roll("#sBa", 15, 3.85, 0.85); roll("#sBb", 17, 3.92, 0.90);
+tl.fromTo("#pB", { y: 140, opacity: 0, rotation: -1.5 }, { y: 0, opacity: 1, rotation: 0, duration: 0.42, ease: "power3.out" }, 3.35);
+tl.fromTo("#pB .metric", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power2.out" }, 3.65);
 tl.fromTo("#cardB", { y: 900, rotation: -3, opacity: 0 }, { y: 0, rotation: -1.5, opacity: 1, duration: 0.5, ease: "expo.out" }, 4.60);
 tl.fromTo("#cardB .pin", { scale: 1.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(3)" }, 5.05);
+draw("#doodleB", 5.25, 0.85);
 tl.to("#camB", { scale: 1.18, y: -120, duration: 0.7, ease: "power3.inOut" }, 5.70);   /* reframe on the card */
 tiltOut("#sB", 6.40, 1920);
 

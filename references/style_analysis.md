@@ -1,3 +1,5 @@
+> **Historical analysis only — legacy MM tabletop reference.** This file records the older source-style study; it is not the active art direction. New reels must follow `notebook_reference_style.md` and the default section in `SKILL.md`.
+
 # Meanwhile Mayank — New Style vs. Old Paper Style Analysis
 
 > **Corrected copy (2026-11-24).** This is the first study of the 12 reels, made before the pixel measurements.

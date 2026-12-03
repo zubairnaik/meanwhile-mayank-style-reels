@@ -1,3 +1,5 @@
+> **Historical source-study archive — not the active visual preset.** These 12 reels document the older MM studio/tabletop look. For the current notebook-page direction, follow `notebook_reference_style.md` and `SKILL.md`. Reuse only transferable story / motion lessons; do not carry the old fold position, seven-hole overlay, glowing titles or rotating worlds into new reels.
+
 # The 12 reference reels: what each one teaches
 
 The reels live **outside** the skill folder, in `../reference_videos/` (`ref_01.mp4` … `ref_12.mp4`, 720×1280,

@@ -1,4 +1,8 @@
-# Image library: plates and props we already have
+# Image library: legacy plates and reusable props
+
+This collection was made for the older chai tabletop demos (V1, V3, V4). Props may still be reused when they fit the
+story, but the full-frame plates below are **legacy-only backgrounds**. New reels use the fixed notebook page from
+`templates/starter/index.html`; do not use the mustard / walnut / teal / emerald plates as default scenes.
 
 Everything made for the chai demos (V1, V3, V4), ready to reuse. **Check here before asking the user for any
 image.** List what you can reuse in `IMAGES_NEEDED.md` under "Reused from the library", and ask only for the rest.
@@ -48,10 +52,10 @@ a row below, and re-run the preview step (at the bottom).
 
 | File | World | What it is | Good for |
 |---|---|---|---|
-| `mustard_paper.jpg` | Mustard notebook | Warm mustard paper with a soft spotlight (add `.ruled` lines in code) | The default studio for props and comparisons |
-| `walnut_desk_top.jpg` | Walnut desk | Empty dark walnut desk from above, spotlight in the centre | Maps, evidence cards, counter plates |
-| `teal_cloth_top.jpg` | Teal cloth | Teal cotton tablecloth from above, window light | Food flat-lays, hook shots |
-| `emerald_tiles.jpg` | Jewel tone | Wall of small glossy emerald tiles | Clocks, rules, "the fix", calm science |
+| `mustard_paper.jpg` | Legacy mustard tabletop | Warm mustard paper with a soft spotlight (add `.ruled` lines in code) | Optional old tabletop look for props and comparisons |
+| `walnut_desk_top.jpg` | Legacy walnut desk | Empty dark walnut desk from above, spotlight in the centre | Optional old tabletop evidence / map scene |
+| `teal_cloth_top.jpg` | Legacy teal cloth | Teal cotton tablecloth from above, window light | Optional old tabletop food flat-lays |
+| `emerald_tiles.jpg` | Legacy jewel tone | Wall of small glossy emerald tiles | Optional old tabletop / studio treatment only |
 | `stomach_cutaway_burgundy.jpg` | Jewel tone | 3D stomach cross-section on deep burgundy | Inside-the-body scenes; punch in and add molecules / spheres |
 | `tea_liquid_macro.jpg` | Macro | Inside milky chai: amber liquid, bubbles, light rays | Zoom-through target, "inside the drink" |
 | `kitchen_blur.jpg` | Real world (blurred) | Indian home kitchen, morning, empty foreground | Background swaps behind a hand / prop |
